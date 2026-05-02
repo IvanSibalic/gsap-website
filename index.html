@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRAME//LESS</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:     #0a0a0a;
+      --text:   #f0f0f0;
+      --accent: #B5E550;
+      --dim:    rgba(240,240,240,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── SHARED OUTLINED TEXT ────────────────────── */
+    .outlined {
+      font-family: 'Caveat', cursive;
+      -webkit-text-stroke: 1.5px rgba(240,240,240,0.65);
+      color: transparent;
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .outlined-sm {
+      font-family: 'Caveat', cursive;
+      -webkit-text-stroke: 0.9px rgba(240,240,240,0.45);
+      color: transparent;
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 48px;
+      mix-blend-mode: difference;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 20px;
+      letter-spacing: 4px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo .sl { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 48px; list-style: none; }
+
+    .nav-links a {
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--text);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─── HERO ────────────────────────────────────── */
+    #hero {
+      position: relative;
+      width: 100%; height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1600');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.48);
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    #hero-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(72px, 13vw, 148px);
+      letter-spacing: 6px;
+      color: var(--text);
+      display: flex;
+      line-height: 1;
+      overflow: hidden;
+    }
+
+    #hero-title .char       { display: inline-block; }
+    #hero-title .char.slash { color: var(--accent); }
+
+    .hero-sub {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 600;
+      color: rgba(240,240,240,0.78);
+      letter-spacing: 0.08em;
+      text-shadow: 0 1px 20px rgba(0,0,0,0.6);
+    }
+
+    /* ─── HERO CTAs ───────────────────────────────── */
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .hero-btn {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-decoration: none;
+      padding: 14px 38px;
+      border: 1px solid transparent;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hero-btn--primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    .hero-btn--primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .hero-btn--ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: rgba(240,240,240,0.35);
+    }
+
+    .hero-btn--ghost:hover {
+      border-color: var(--text);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 44px; right: 48px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      font-family: monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--text);
+      opacity: 0.35;
+      writing-mode: vertical-rl;
+      animation: hero-pulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes hero-pulse {
+      0%, 100% { opacity: 0.35; transform: translateY(0); }
+      50%       { opacity: 0.6;  transform: translateY(4px); }
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px; height: 52px;
+      background: currentColor;
+    }
+
+    .hero-index {
+      position: absolute;
+      bottom: 44px; left: 48px;
+      z-index: 1;
+      font-family: monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      opacity: 0.6;
+    }
+
+    /* ─── GALLERY ─────────────────────────────────── */
+    #gallery {
+      position: relative;
+      width: 100%; height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-header {
+      padding: 44px 48px 20px;
+      flex-shrink: 0;
+    }
+
+    .gallery-header-title {
+      font-size: clamp(52px, 8vw, 96px);
+    }
+
+    .gallery-drag-text {
+      font-size: clamp(16px, 2vw, 24px);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    /* counter top-right */
+    .gallery-counter {
+      position: absolute;
+      top: 44px; right: 48px;
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      opacity: 0.35;
+      z-index: 10;
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 20px;
+      padding: 16px 48px 48px;
+      cursor: grab;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-select: none;
+      flex: 1;
+      align-items: flex-start;
+    }
+
+    .gallery-track:active { cursor: grabbing; }
+
+    .gallery-card {
+      flex-shrink: 0;
+      width: 38vw;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery-card { width: 72vw; }
+    }
+
+    .gallery-card-img {
+      width: 100%;
+      height: clamp(240px, 54vh, 560px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-card-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      filter: grayscale(25%);
+      transition: filter 0.55s ease, transform 0.6s ease;
+    }
+
+    .gallery-card:hover .gallery-card-img img {
+      filter: grayscale(0%);
+      transform: scale(1.04);
+    }
+
+    /* photo number tag top-left of each image */
+    .gallery-card-num {
+      position: absolute;
+      top: 14px; left: 14px;
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      opacity: 0.8;
+    }
+
+    .gallery-card-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 2px;
+    }
+
+    .card-location {
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      -webkit-text-stroke: 0.7px rgba(240,240,240,0.6);
+      color: transparent;
+      letter-spacing: 0.05em;
+    }
+
+    .card-year {
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      opacity: 0.35;
+    }
+
+    /* progress bar */
+    /* ─── GALLERY ARROWS ─────────────────────────── */
+    .gallery-arrows {
+      position: absolute;
+      bottom: 20px;
+      right: 48px;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+    }
+
+    .gallery-arrow {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid rgba(240,240,240,0.2);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, opacity 0.22s ease;
+    }
+
+    .gallery-arrow:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+
+    .gallery-arrow:disabled {
+      opacity: 0.2;
+      cursor: default;
+    }
+
+    .gallery-progress {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: rgba(240,240,240,0.07);
+      z-index: 10;
+    }
+
+    .gallery-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.06s linear;
+    }
+
+    /* ─── WORK ────────────────────────────────────── */
+    #work {
+      position: relative;
+      width: 100%; height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 52px 80px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .work-section-title {
+      font-size: clamp(38px, 5.5vw, 72px);
+      margin-bottom: 4px;
+    }
+
+    .work-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 16px;
+      margin-bottom: 2px;
+      border-bottom: 1px solid rgba(240,240,240,0.12);
+    }
+
+    .work-label {
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--accent);
+    }
+
+    .work-count {
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      opacity: 0.22;
+    }
+
+    .work-series { display: flex; flex-direction: column; }
+
+    .work-item {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--dim);
+    }
+
+    .work-number {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      min-width: 64px;
+      transition: color 0.2s;
+    }
+
+    .work-item:hover .work-number { color: var(--text); }
+
+    .work-text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+
+    .work-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(40px, 5vw, 80px);
+      letter-spacing: 3px;
+      transition: letter-spacing 0.3s ease;
+    }
+
+    .work-item:hover .work-title { letter-spacing: 5px; }
+
+    .work-desc {
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      -webkit-text-stroke: 0.6px rgba(240,240,240,0.35);
+      color: transparent;
+      letter-spacing: 0.04em;
+    }
+
+    .work-img {
+      width: 200px; height: 134px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+      filter: grayscale(75%);
+      transition: filter 0.35s ease;
+    }
+
+    .work-item:hover .work-img { filter: grayscale(0%); }
+
+    /* right-side dot tracker */
+    .work-dots {
+      position: absolute;
+      right: 32px; top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .work-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: rgba(240,240,240,0.18);
+      transition: background 0.35s, transform 0.35s;
+    }
+
+    .work-dot.active {
+      background: var(--accent);
+      transform: scale(1.8);
+    }
+
+    /* scroll prompt */
+    .work-scroll-hint {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-family: monospace;
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--text);
+      opacity: 0.28;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .work-scroll-hint::after {
+      content: '';
+      width: 1px; height: 36px;
+      background: currentColor;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--accent);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 40px;
+      padding: 56px 48px 40px;
+      border-bottom: 1px solid var(--dim);
+    }
+
+    .footer-brand {}
+
+    .footer-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: var(--text);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .footer-logo .sl { color: var(--accent); }
+
+    .footer-tagline {
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      -webkit-text-stroke: 0.7px rgba(240,240,240,0.5);
+      color: transparent;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+
+    .footer-col { display: flex; flex-direction: column; gap: 12px; }
+
+    .footer-col-label {
+      font-family: monospace;
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .footer-col a,
+    .footer-col span {
+      font-family: monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text);
+      opacity: 0.5;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .footer-col a:hover { opacity: 1; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+    }
+
+    .footer-copy {
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      opacity: 0.28;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-social a {
+      font-family: monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--text);
+      opacity: 0.35;
+      text-decoration: none;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .footer-social a:hover { opacity: 1; color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">FRAME<span class="sl">//</span>LESS</a>
+    <ul class="nav-links">
+      <li><a href="#work">WORK</a></li>
+      <li><a href="#gallery">GALLERY</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1 id="hero-title">
+        <span class="char">F</span><span class="char">R</span><span class="char">A</span>
+        <span class="char">M</span><span class="char">E</span>
+        <span class="char slash">/</span><span class="char slash">/</span>
+        <span class="char">L</span><span class="char">E</span><span class="char">S</span><span class="char">S</span>
+      </h1>
+      <p class="hero-sub">urban photography studio</p>
+      <div class="hero-ctas">
+        <a href="#gallery" class="hero-btn hero-btn--primary">SEE GALLERY</a>
+        <a href="#contact" class="hero-btn hero-btn--ghost">CONTACT</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">SCROLL</div>
+    <span class="hero-index">01 — HERO</span>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <span class="gallery-counter">01 / 07</span>
+
+    <div class="gallery-header">
+      <h2 class="gallery-header-title outlined">GALLERY</h2>
+      <p class="gallery-drag-text outlined-sm">drag to see more</p>
+    </div>
+
+    <div class="gallery-track">
+
+      <div class="gallery-card">
+        <div class="gallery-card-img">
+          <span class="gallery-card-num">01</span>
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&h=1000&fit=crop" alt="" draggable="false">
+        </div>
+        <div class="gallery-card-caption">
+          <span class="card-location">New York, NY</span>
+          <span class="card-year">2026</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-card-img">
+          <span class="gallery-card-num">02</span>
+          <img src="https://images.unsplash.com/photo-1496568816309-51d7c20e3b21?w=800&h=1000&fit=crop" alt="" draggable="false">
+        </div>
+        <div class="gallery-card-caption">
+          <span class="card-location">Dubai, UAE</span>
+          <span class="card-year">2025</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-card-img">
+          <span class="gallery-card-num">03</span>
+          <img src="https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&h=1000&fit=crop" alt="" draggable="false">
+        </div>
+        <div class="gallery-card-caption">
+          <span class="card-location">Tokyo, JP</span>
+          <span class="card-year">2026</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-card-img">
+          <span class="gallery-card-num">04</span>
+          <img src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?w=800&h=1000&fit=crop" alt="" draggable="false">
+        </div>
+        <div class="gallery-card-caption">
+          <span class="card-location">London, UK</span>
+          <span class="card-year">2025</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-card-img">
+          <span class="gallery-card-num">05</span>
+          <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=800&h=1000&fit=crop" alt="" draggable="false">
+        </div>
+        <div class="gallery-card-caption">
+          <span class="card-location">Paris, FR</span>
+          <span class="card-year">2025</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-card-img">
+          <span class="gallery-card-num">06</span>
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=1000&fit=crop" alt="" draggable="false">
+        </div>
+        <div class="gallery-card-caption">
+          <span class="card-location">Chicago, IL</span>
+          <span class="card-year">2026</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-card-img">
+          <span class="gallery-card-num">07</span>
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=1000&fit=crop" alt="" draggable="false">
+        </div>
+        <div class="gallery-card-caption">
+          <span class="card-location">Berlin, DE</span>
+          <span class="card-year">2025</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="gallery-arrows">
+      <button class="gallery-arrow gallery-arrow--left" aria-label="Previous" disabled>&#8592;</button>
+      <button class="gallery-arrow gallery-arrow--right" aria-label="Next">&#8594;</button>
+    </div>
+
+    <div class="gallery-progress"><div class="gallery-progress-fill"></div></div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="work-dots">
+      <div class="work-dot"></div>
+      <div class="work-dot"></div>
+      <div class="work-dot"></div>
+      <div class="work-dot"></div>
+    </div>
+    <div class="work-scroll-hint">SCROLL</div>
+
+    <p class="work-section-title outlined">selected work</p>
+
+    <div class="work-header">
+      <span class="work-label">04 SERIES — 2024–2026</span>
+      <span class="work-count">SCROLL TO REVEAL</span>
+    </div>
+
+    <div class="work-series">
+
+      <div class="work-item">
+        <span class="work-number">NO. 01</span>
+        <div class="work-text">
+          <h2 class="work-title">UNDERPASS</h2>
+          <span class="work-desc">concrete tunnels, ambient light, motion blur</span>
+        </div>
+        <img class="work-img" src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=600&h=400&fit=crop" alt="" draggable="false">
+      </div>
+
+      <div class="work-item">
+        <span class="work-number">NO. 02</span>
+        <div class="work-text">
+          <h2 class="work-title">AFTER HOURS</h2>
+          <span class="work-desc">empty streets, neon signs, 3am silence</span>
+        </div>
+        <img class="work-img" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&h=400&fit=crop" alt="" draggable="false">
+      </div>
+
+      <div class="work-item">
+        <span class="work-number">NO. 03</span>
+        <div class="work-text">
+          <h2 class="work-title">STATIC</h2>
+          <span class="work-desc">noise, grain, interference — urban texture</span>
+        </div>
+        <img class="work-img" src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=600&h=400&fit=crop" alt="" draggable="false">
+      </div>
+
+      <div class="work-item">
+        <span class="work-number">NO. 04</span>
+        <div class="work-text">
+          <h2 class="work-title">RAWLIGHT</h2>
+          <span class="work-desc">industrial spaces, natural light, silence</span>
+        </div>
+        <img class="work-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&h=400&fit=crop" alt="" draggable="false">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <span class="footer-logo">FRAME<span class="sl">//</span>LESS</span>
+        <p class="footer-tagline">We don't shoot pretty pictures.<br>We document what's real.</p>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-col-label">NAVIGATE</span>
+        <a href="#work">Work</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="footer-col-label">CONTACT</span>
+        <a href="mailto:hello@frameless.studio">hello@frameless.studio</a>
+        <span>+44 20 7946 0958</span>
+        <span>Shoreditch, London — UK</span>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 FRAME//LESS — ALL RIGHTS RAW</span>
+      <div class="footer-social">
+        <a href="#">IG</a>
+        <a href="#">BE</a>
+        <a href="#">TW</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/Draggable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/InertiaPlugin.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger, Draggable, InertiaPlugin);
+
+    // ── HERO TEXT ANIMATION ──────────────────────────
+    const normalChars = document.querySelectorAll('#hero-title .char:not(.slash)');
+    const slashChars  = document.querySelectorAll('#hero-title .char.slash');
+
+    gsap.timeline()
+      .from(normalChars, { y: 80, opacity: 0, duration: 0.8, stagger: 0.05, ease: 'power3.out' })
+      .from(slashChars,  { y: 80, opacity: 0, duration: 0.8, stagger: 0.05, ease: 'power3.out' }, '>-0.4')
+      .from('.hero-sub',  { opacity: 0, y: 10, duration: 0.6, ease: 'power2.out' }, '>-0.2')
+      .from('.hero-ctas', { opacity: 0, y: 16, duration: 0.5, ease: 'power2.out' }, '>-0.1')
+      .from(['.hero-scroll', '.hero-index'], { opacity: 0, duration: 0.5 }, '<');
+
+    // ── GALLERY DRAGGABLE ────────────────────────────
+    const track        = document.querySelector('.gallery-track');
+    const galleryEl    = document.querySelector('#gallery');
+    const progressFill = document.querySelector('.gallery-progress-fill');
+    const counter      = document.querySelector('.gallery-counter');
+    const arrowLeft    = document.querySelector('.gallery-arrow--left');
+    const arrowRight   = document.querySelector('.gallery-arrow--right');
+    const totalItems   = track.querySelectorAll('.gallery-card').length;
+    let drag           = null;
+    let currentCard    = 0;
+
+    function getCardWidth() {
+      return galleryEl.offsetWidth * (window.innerWidth <= 768 ? 0.72 : 0.38) + 20;
+    }
+
+    function updateGalleryUI(x) {
+      const maxDrag = track.scrollWidth - galleryEl.offsetWidth;
+      if (maxDrag <= 0) return;
+      const pct  = Math.abs(Math.min(0, x)) / maxDrag;
+      progressFill.style.width = `${(pct * 100).toFixed(1)}%`;
+      const idx = Math.min(totalItems, Math.floor(Math.abs(Math.min(0, x)) / getCardWidth()) + 1);
+      counter.textContent = `${String(idx).padStart(2,'0')} / ${String(totalItems).padStart(2,'0')}`;
+    }
+
+    function syncCardFromX(x) {
+      currentCard = Math.min(totalItems - 1, Math.max(0, Math.round(Math.abs(x) / getCardWidth())));
+      updateArrows();
+    }
+
+    function updateArrows() {
+      arrowLeft.disabled  = currentCard <= 0;
+      arrowRight.disabled = currentCard >= totalItems - 1;
+    }
+
+    function goToCard(index) {
+      const minX    = -(track.scrollWidth - galleryEl.offsetWidth);
+      const targetX = Math.max(minX, Math.min(0, -index * getCardWidth()));
+      currentCard   = index;
+      updateArrows();
+      gsap.to(track, {
+        x: targetX,
+        duration: 0.55,
+        ease: 'power2.inOut',
+        onUpdate() { updateGalleryUI(gsap.getProperty(track, 'x')); },
+        onComplete() { drag[0].update(); }
+      });
+    }
+
+    function initDraggable() {
+      if (drag) drag[0].kill();
+      const minX = -(track.scrollWidth - galleryEl.offsetWidth);
+      drag = Draggable.create(track, {
+        type: 'x',
+        bounds: { minX, maxX: 0 },
+        inertia: true,
+        edgeResistance: 0.85,
+        onDrag:        function() { updateGalleryUI(this.x); },
+        onThrowUpdate: function() { updateGalleryUI(this.x); },
+        onDragEnd:     function() { syncCardFromX(this.x); },
+        onThrowComplete: function() { syncCardFromX(this.x); }
+      });
+    }
+
+    arrowLeft.addEventListener('click',  () => goToCard(currentCard - 1));
+    arrowRight.addEventListener('click', () => goToCard(currentCard + 1));
+
+    initDraggable();
+    window.addEventListener('resize', () => { initDraggable(); updateArrows(); });
+
+    // ── WORK — PINNED SCROLLTRIGGER ──────────────────
+    const workItems = gsap.utils.toArray('.work-item');
+    const workDots  = document.querySelectorAll('.work-dot');
+
+    // thresholds at which each item starts (timeline: header@0, items@0.3,1.1,1.9,2.7 / total≈3.7)
+    const DOT_THRESH = [0.08, 0.30, 0.51, 0.73];
+
+    const workTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#work',
+        start: 'top top',
+        end: '+=200%',
+        pin: true,
+        scrub: 1,
+        onUpdate: (self) => {
+          workDots.forEach((d, i) => d.classList.toggle('active', self.progress >= DOT_THRESH[i]));
+          gsap.to('.work-scroll-hint', {
+            opacity: self.progress > 0.72 ? 0 : 0.28,
+            duration: 0.4,
+            overwrite: 'auto'
+          });
+        }
+      }
+    });
+
+    gsap.set(['.work-section-title', '.work-header'], { opacity: 0, y: -12 });
+    workTl
+      .to('.work-section-title', { opacity: 1, y: 0, duration: 0.3 }, 0)
+      .to('.work-header',        { opacity: 1, y: 0, duration: 0.3 }, 0.1);
+
+    workItems.forEach((item, i) => {
+      workTl.from(item, { x: 60, opacity: 0, duration: 1 }, 0.3 + i * 0.8);
+    });
+
+    // bounce scroll hint
+    gsap.to('.work-scroll-hint', {
+      y: 5, duration: 1.1,
+      ease: 'sine.inOut',
+      yoyo: true, repeat: -1
+    });
+  </script>
+
+</body>
+</html>
